@@ -3,31 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OutfitIA</title>
+  <title>OutfitIA · Tu clóset, reinventado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --crema: #f6f0e6;
+      --tinta: #1d1a22;
+      --coral: #e4572e;
+      --ciruela: #3b1f4a;
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: Arial, Helvetica, sans-serif;
-      background: linear-gradient(135deg, #fdf2f8, #ede9fe);
-      color: #1f2937;
-      text-align: center;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--crema);
+      color: var(--tinta);
     }
-    main { max-width: 600px; padding: 2rem; }
-    h1 { font-size: 3rem; margin: 0 0 1rem; color: #7c3aed; }
-    p { font-size: 1.2rem; line-height: 1.6; }
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    .marca {
+      font-weight: 700;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      font-size: .85rem;
+      color: var(--coral);
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      line-height: 1;
+      margin: 0 auto 1.5rem;
+      max-width: 14ch;
+    }
+    h1 em { color: var(--coral); font-style: italic; font-weight: 500; }
+    .hero p {
+      max-width: 52ch;
+      margin: 0 auto 1.5rem;
+      font-size: 1.15rem;
+      line-height: 1.6;
+    }
+    .invitacion {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--ciruela);
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>OutfitIA</h1>
+  <header class="hero">
+    <div class="marca">OutfitIA</div>
+    <h1>Tu Pinterest ya sabe <em>qué ponerte.</em></h1>
     <p>
-      App que se conecta a tus tableros de Pinterest y arma outfits con
-      inteligencia artificial, según tu estilo, la ocasión y el clima.
+      OutfitIA se conecta a tus tableros, descubre tu estilo y, con inteligencia
+      artificial, arma outfits listos para usar según la ocasión y el clima del día.
     </p>
-  </main>
+    <span class="invitacion">Descubre cómo vestirte sin pensarlo →</span>
+  </header>
 </body>
 </html>
