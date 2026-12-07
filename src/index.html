@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OutfitIA se conecta a tus tableros de Pinterest y arma outfits con inteligencia artificial.">
   <title>OutfitIA · Tu clóset, reinventado</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,111 +11,297 @@
   <style>
     :root {
       --crema: #f6f0e6;
+      --crema-2: #ece3d3;
       --tinta: #1d1a22;
       --coral: #e4572e;
       --ciruela: #3b1f4a;
+      --salvia: #a8b8a0;
+      --mantequilla: #f2c94c;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: 'DM Sans', sans-serif;
       background: var(--crema);
       color: var(--tinta);
+      -webkit-font-smoothing: antialiased;
     }
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      place-content: center;
-      text-align: center;
-      padding: 2rem;
+    a { color: inherit; }
+    .serif { font-family: 'Fraunces', serif; }
+    .contenedor { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ---------- Navegación ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(246, 240, 230, .85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(29, 26, 34, .1);
     }
-    .marca {
+    nav .contenedor { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+    .logo { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.5rem; text-decoration: none; }
+    .logo span { color: var(--coral); }
+    nav ul { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+    nav ul a { text-decoration: none; font-weight: 500; font-size: .95rem; }
+    nav ul a:hover { color: var(--coral); }
+    @media (max-width: 640px) { nav ul { display: none; } }
+
+    /* ---------- Botones ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: 1rem 1.8rem;
+      border-radius: 999px;
+      background: var(--coral);
+      color: #fff;
       font-weight: 700;
-      letter-spacing: .25em;
-      text-transform: uppercase;
-      font-size: .85rem;
-      color: var(--coral);
+      font-size: 1.05rem;
+      text-decoration: none;
+      box-shadow: 0 6px 0 #a93a18;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(3px); box-shadow: 0 3px 0 #a93a18; }
+    .btn.secundario { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta); }
+    .btn.secundario:hover { box-shadow: inset 0 0 0 2px var(--tinta); background: var(--crema-2); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 5rem 0 3rem; position: relative; overflow: hidden; }
+    .hero .contenedor { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; }
+    .etiqueta {
+      display: inline-block;
+      font-weight: 700; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--ciruela);
+      background: var(--mantequilla);
+      padding: .45rem 1rem; border-radius: 999px;
       margin-bottom: 1.5rem;
     }
     h1 {
       font-family: 'Fraunces', serif;
       font-weight: 700;
-      font-size: clamp(2.8rem, 8vw, 6rem);
-      line-height: 1;
-      margin: 0 auto 1.5rem;
-      max-width: 14ch;
+      font-size: clamp(2.8rem, 7vw, 5.4rem);
+      line-height: .98;
+      margin: 0 0 1.5rem;
     }
     h1 em { color: var(--coral); font-style: italic; font-weight: 500; }
-    .hero p {
-      max-width: 52ch;
-      margin: 0 auto 1.5rem;
-      font-size: 1.15rem;
-      line-height: 1.6;
+    .hero p.lead { font-size: 1.2rem; line-height: 1.6; max-width: 46ch; margin: 0 0 2rem; }
+    .acciones { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .nota { margin-top: 1.5rem; font-size: .9rem; opacity: .7; }
+    .banner svg { width: 100%; height: auto; display: block; }
+    .banner { animation: flota 6s ease-in-out infinite; }
+    @keyframes flota { 50% { transform: translateY(-10px); } }
+    @media (max-width: 860px) { .hero .contenedor { grid-template-columns: 1fr; } }
+
+    /* ---------- Cinta ---------- */
+    .cinta {
+      background: var(--tinta); color: var(--crema);
+      padding: 1rem 0; overflow: hidden; white-space: nowrap;
+      font-family: 'Fraunces', serif; font-style: italic; font-size: 1.3rem;
     }
-    .invitacion {
+    .cinta div { display: inline-block; animation: marquee 28s linear infinite; }
+    .cinta span { margin: 0 1.5rem; }
+    .cinta b { color: var(--mantequilla); font-style: normal; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* ---------- Secciones ---------- */
+    section { padding: 6rem 0; }
+    .sobre { font-weight: 700; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--coral); margin-bottom: 1rem; }
+    h2 {
       font-family: 'Fraunces', serif;
-      font-style: italic;
-      font-size: 1.3rem;
-      color: var(--ciruela);
-    }
-    .banner { padding: 0 2rem 4rem; display: flex; justify-content: center; }
-    .banner svg { width: 100%; max-width: 900px; height: auto; }
-    section.util { max-width: 1000px; margin: 0 auto; padding: 4rem 2rem 6rem; }
-    section.util h2 {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-size: clamp(2rem, 5vw, 3.4rem);
       line-height: 1.05;
       margin: 0 0 1rem;
-      max-width: 18ch;
+      max-width: 20ch;
     }
-    section.util > p { max-width: 55ch; font-size: 1.1rem; line-height: 1.6; margin: 0 0 3rem; }
-    .beneficios { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    .beneficio { border-top: 2px solid var(--tinta); padding-top: 1rem; }
-    .beneficio .num { font-family: 'Fraunces', serif; font-style: italic; color: var(--coral); font-size: 1.4rem; }
-    .beneficio h3 { font-family: 'Fraunces', serif; font-size: 1.5rem; margin: .3rem 0 .6rem; }
-    .beneficio p { margin: 0; line-height: 1.55; }
+    h2 em { color: var(--coral); font-weight: 500; }
+    .intro { max-width: 56ch; font-size: 1.1rem; line-height: 1.6; margin: 0 0 3.5rem; }
+
+    .beneficios { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .tarjeta {
+      border-radius: 28px; padding: 2rem;
+      min-height: 280px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform .25s;
+    }
+    .tarjeta:hover { transform: translateY(-6px) rotate(-.6deg); }
+    .tarjeta .num { font-family: 'Fraunces', serif; font-style: italic; font-size: 1.5rem; }
+    .tarjeta h3 { font-family: 'Fraunces', serif; font-size: 1.8rem; line-height: 1.1; margin: 0 0 .7rem; }
+    .tarjeta p { margin: 0; line-height: 1.55; }
+    .t1 { background: var(--coral); color: #fff; }
+    .t2 { background: var(--ciruela); color: var(--crema); }
+    .t3 { background: var(--salvia); color: var(--tinta); }
+
+    /* ---------- Cómo funciona ---------- */
+    .como { background: var(--crema-2); }
+    .pasos { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); counter-reset: paso; }
+    .paso { counter-increment: paso; position: relative; padding-top: 4.5rem; }
+    .paso::before {
+      content: counter(paso);
+      position: absolute; top: 0; left: 0;
+      width: 3.4rem; height: 3.4rem; border-radius: 50%;
+      background: var(--tinta); color: var(--mantequilla);
+      display: grid; place-items: center;
+      font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700;
+    }
+    .paso h3 { font-family: 'Fraunces', serif; font-size: 1.4rem; margin: 0 0 .5rem; }
+    .paso p { margin: 0; line-height: 1.55; }
+
+    /* ---------- Llamado ---------- */
+    .llamado .caja {
+      background: var(--ciruela); color: var(--crema);
+      border-radius: 36px; padding: clamp(2.5rem, 6vw, 5rem);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .llamado .caja::before, .llamado .caja::after {
+      content: ""; position: absolute; border-radius: 50%; opacity: .9;
+    }
+    .llamado .caja::before { width: 220px; height: 220px; background: var(--coral); top: -90px; left: -70px; }
+    .llamado .caja::after  { width: 160px; height: 160px; background: var(--mantequilla); bottom: -60px; right: -40px; }
+    .llamado .caja > * { position: relative; z-index: 1; }
+    .llamado h2 { margin: 0 auto 1rem; max-width: 16ch; }
+    .llamado p { max-width: 46ch; margin: 0 auto 2rem; line-height: 1.6; font-size: 1.1rem; }
+
+    /* ---------- Contacto ---------- */
+    .contacto .rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .datos { list-style: none; padding: 0; margin: 0; }
+    .datos li { padding: 1.1rem 0; border-top: 1px solid rgba(29, 26, 34, .2); display: flex; gap: 1.2rem; }
+    .datos li:last-child { border-bottom: 1px solid rgba(29, 26, 34, .2); }
+    .datos small { display: block; text-transform: uppercase; letter-spacing: .15em; font-size: .7rem; font-weight: 700; color: var(--coral); margin-bottom: .2rem; }
+    .datos .ico { font-size: 1.4rem; }
+    @media (max-width: 760px) { .contacto .rejilla { grid-template-columns: 1fr; } }
+
+    footer { background: var(--tinta); color: var(--crema); padding: 2rem 0; font-size: .9rem; }
+    footer .contenedor { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    footer .logo span { color: var(--mantequilla); }
   </style>
 </head>
 <body>
+
+  <nav>
+    <div class="contenedor">
+      <a href="#" class="logo">Outfit<span>IA</span></a>
+      <ul>
+        <li><a href="#beneficios">Beneficios</a></li>
+        <li><a href="#como">Cómo funciona</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <a href="#llamado" class="btn" style="padding:.6rem 1.2rem;font-size:.9rem;box-shadow:none">Comienza ahora</a>
+    </div>
+  </nav>
+
   <header class="hero">
-    <div class="marca">OutfitIA</div>
-    <h1>Tu Pinterest ya sabe <em>qué ponerte.</em></h1>
-    <p>
-      OutfitIA se conecta a tus tableros, descubre tu estilo y, con inteligencia
-      artificial, arma outfits listos para usar según la ocasión y el clima del día.
-    </p>
-    <span class="invitacion">Descubre cómo vestirte sin pensarlo →</span>
+    <div class="contenedor">
+      <div>
+        <span class="etiqueta">Estilista con IA</span>
+        <h1>Tu Pinterest ya sabe <em>qué ponerte.</em></h1>
+        <p class="lead">
+          OutfitIA se conecta a tus tableros, descubre tu estilo y arma outfits listos
+          para usar según la ocasión y el clima del día. Cero estrés frente al clóset.
+        </p>
+        <div class="acciones">
+          <a href="#llamado" class="btn">Comienza ahora →</a>
+          <a href="#como" class="btn secundario">Conoce más</a>
+        </div>
+        <p class="nota">Gratis para empezar · Sin tarjeta · Conecta en 1 minuto</p>
+      </div>
+
+      <div class="banner">
+        <svg viewBox="0 0 900 420" role="img" aria-label="Tres outfits ilustrados: camisa, vestido y pantalón">
+          <defs>
+            <clipPath id="arco1"><path d="M40 400V170a130 130 0 0 1 260 0V400z"/></clipPath>
+            <clipPath id="arco2"><path d="M320 400V170a130 130 0 0 1 260 0V400z"/></clipPath>
+            <clipPath id="arco3"><path d="M600 400V170a130 130 0 0 1 260 0V400z"/></clipPath>
+          </defs>
+          <g clip-path="url(#arco1)"><rect x="40" y="20" width="260" height="380" fill="#e4572e"/>
+            <circle cx="230" cy="110" r="38" fill="#f2c94c"/></g>
+          <g clip-path="url(#arco2)"><rect x="320" y="20" width="260" height="380" fill="#3b1f4a"/>
+            <circle cx="390" cy="120" r="30" fill="#f6f0e6" opacity=".9"/></g>
+          <g clip-path="url(#arco3)"><rect x="600" y="20" width="260" height="380" fill="#a8b8a0"/>
+            <circle cx="800" cy="105" r="34" fill="#e4572e"/></g>
+          <path transform="translate(70 130) scale(2)" fill="#f6f0e6" d="M30 15 L42 10 Q50 20 58 10 L70 15 L90 35 L78 46 L70 40 L70 90 L30 90 L30 40 L22 46 L10 35 Z"/>
+          <path transform="translate(350 120) scale(2)" fill="#f2c94c" d="M40 8 L60 8 L58 30 L72 92 H28 L42 30 Z"/>
+          <path transform="translate(630 130) scale(2)" fill="#1d1a22" d="M30 10 H70 L74 90 H54 L50 40 L46 90 H26 Z"/>
+        </svg>
+      </div>
+    </div>
   </header>
-  <div class="banner">
-    <svg viewBox="0 0 900 420" role="img" aria-label="Tres outfits ilustrados: camisa, vestido y pantalón">
-      <defs>
-        <clipPath id="arco1"><path d="M40 400V170a130 130 0 0 1 260 0V400z"/></clipPath>
-        <clipPath id="arco2"><path d="M320 400V170a130 130 0 0 1 260 0V400z"/></clipPath>
-        <clipPath id="arco3"><path d="M600 400V170a130 130 0 0 1 260 0V400z"/></clipPath>
-      </defs>
-      <g clip-path="url(#arco1)"><rect x="40" y="20" width="260" height="380" fill="#e4572e"/>
-        <circle cx="230" cy="110" r="38" fill="#f2c94c"/></g>
-      <g clip-path="url(#arco2)"><rect x="320" y="20" width="260" height="380" fill="#3b1f4a"/>
-        <circle cx="390" cy="120" r="30" fill="#f6f0e6" opacity=".9"/></g>
-      <g clip-path="url(#arco3)"><rect x="600" y="20" width="260" height="380" fill="#a8b8a0"/>
-        <circle cx="800" cy="105" r="34" fill="#e4572e"/></g>
-      <!-- camisa -->
-      <path transform="translate(70 130) scale(2)" fill="#f6f0e6" d="M30 15 L42 10 Q50 20 58 10 L70 15 L90 35 L78 46 L70 40 L70 90 L30 90 L30 40 L22 46 L10 35 Z"/>
-      <!-- vestido -->
-      <path transform="translate(350 120) scale(2)" fill="#f2c94c" d="M40 8 L60 8 L58 30 L72 92 H28 L42 30 Z"/>
-      <!-- pantalón -->
-      <path transform="translate(630 130) scale(2)" fill="#1d1a22" d="M30 10 H70 L74 90 H54 L50 40 L46 90 H26 Z"/>
-    </svg>
+
+  <div class="cinta" aria-hidden="true">
+    <div>
+      <span>Escuela</span><b>✦</b><span>Trabajo</span><b>✦</b><span>Fiesta</span><b>✦</b><span>Casual</span><b>✦</b>
+      <span>Escuela</span><b>✦</b><span>Trabajo</span><b>✦</b><span>Fiesta</span><b>✦</b><span>Casual</span><b>✦</b>
+      <span>Escuela</span><b>✦</b><span>Trabajo</span><b>✦</b><span>Fiesta</span><b>✦</b><span>Casual</span><b>✦</b>
+      <span>Escuela</span><b>✦</b><span>Trabajo</span><b>✦</b><span>Fiesta</span><b>✦</b><span>Casual</span><b>✦</b>
+    </div>
   </div>
 
-  <section class="util">
-    <h2>Por qué <em style="color:var(--coral)">OutfitIA</em> te cambia las mañanas</h2>
-    <p>Dejas de guardar ideas que nunca usas. Tu inspiración de Pinterest se convierte en combinaciones reales con las prendas que ya tienes.</p>
-    <div class="beneficios">
-      <div class="beneficio"><span class="num">01</span><h3>Ahorra tiempo</h3><p>Un outfit listo en segundos, sin vaciar el clóset cada mañana.</p></div>
-      <div class="beneficio"><span class="num">02</span><h3>Estilo 100 % tuyo</h3><p>La IA aprende de tus pines: colores, prendas y tendencias que de verdad te gustan.</p></div>
-      <div class="beneficio"><span class="num">03</span><h3>Compra con cabeza</h3><p>Aprovecha lo que ya tienes y evita ropa que después no usas.</p></div>
+  <section id="beneficios">
+    <div class="contenedor">
+      <div class="sobre">Por qué OutfitIA</div>
+      <h2>Las mañanas se vuelven <em>más fáciles</em></h2>
+      <p class="intro">Dejas de guardar ideas que nunca usas. Tu inspiración de Pinterest se convierte en combinaciones reales con las prendas que ya tienes.</p>
+
+      <div class="beneficios">
+        <article class="tarjeta t1">
+          <span class="num">01</span>
+          <div><h3>Ahorra tiempo</h3><p>Un outfit listo en segundos, sin vaciar el clóset cada mañana.</p></div>
+        </article>
+        <article class="tarjeta t2">
+          <span class="num">02</span>
+          <div><h3>Estilo 100 % tuyo</h3><p>La IA aprende de tus pines: los colores, prendas y tendencias que de verdad te gustan.</p></div>
+        </article>
+        <article class="tarjeta t3">
+          <span class="num">03</span>
+          <div><h3>Compra con cabeza</h3><p>Aprovecha lo que ya tienes y evita comprar ropa que después no usas.</p></div>
+        </article>
+      </div>
     </div>
   </section>
+
+  <section id="como" class="como">
+    <div class="contenedor">
+      <div class="sobre">Cómo funciona</div>
+      <h2>De tus pines a tu outfit en <em>cuatro pasos</em></h2>
+      <p class="intro">Sin formularios eternos ni fotos de tu clóset. Solo tú, tu inspiración y un poco de IA.</p>
+      <div class="pasos">
+        <div class="paso"><h3>Conecta</h3><p>Vincula tus tableros de Pinterest de forma segura.</p></div>
+        <div class="paso"><h3>Analiza</h3><p>La IA detecta tus colores, prendas y estilo favoritos.</p></div>
+        <div class="paso"><h3>Elige</h3><p>Filtra por ocasión y deja que considere el clima de hoy.</p></div>
+        <div class="paso"><h3>Guarda</h3><p>Califica tus outfits y guarda tus favoritos para siempre.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="llamado" class="llamado">
+    <div class="contenedor">
+      <div class="caja">
+        <h2 class="serif">Tu próximo outfit te está esperando</h2>
+        <p>Únete a la lista de acceso anticipado y sé de los primeros en probar OutfitIA.</p>
+        <a href="#contacto" class="btn">Comienza ahora →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <div class="contenedor rejilla">
+      <div>
+        <div class="sobre">Contacto</div>
+        <h2>Hablemos de <em>moda</em> e inteligencia artificial</h2>
+        <p class="intro" style="margin:0">¿Dudas, ideas o quieres ser tester? Escríbenos, respondemos en menos de 24 horas.</p>
+      </div>
+      <ul class="datos">
+        <li><span class="ico">✉</span><div><small>Correo</small>hola@outfitia.example</div></li>
+        <li><span class="ico">☎</span><div><small>Teléfono</small>+52 (000) 123 4567</div></li>
+        <li><span class="ico">⌂</span><div><small>Oficina</small>Calle Moda 123, Col. Centro, México</div></li>
+        <li><span class="ico">@</span><div><small>Instagram</small>@outfitia.app</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="contenedor">
+      <a href="#" class="logo">Outfit<span>IA</span></a>
+      <span>© 2026 OutfitIA · Proyecto académico, datos de contacto ficticios.</span>
+    </div>
+  </footer>
+
 </body>
 </html>
